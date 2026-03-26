@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deltarion Labs</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #000010;
+      color: #e0e0ff;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Starfield */
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      background: transparent;
+    }
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    /* Glow ring */
+    .glow-ring {
+      position: relative;
+      z-index: 1;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      border: 2px solid rgba(100, 150, 255, 0.4);
+      box-shadow:
+        0 0 30px rgba(80, 130, 255, 0.3),
+        0 0 80px rgba(80, 100, 255, 0.15),
+        inset 0 0 30px rgba(80, 130, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 40px;
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(80,130,255,0.3), 0 0 80px rgba(80,100,255,0.15); }
+      50% { box-shadow: 0 0 60px rgba(80,130,255,0.6), 0 0 120px rgba(80,100,255,0.3); }
+    }
+
+    .logo-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #a0c0ff;
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* Main content */
+    .content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 0 20px;
+      max-width: 700px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #6090ff, #a060ff, #60d0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      letter-spacing: 3px;
+      color: #6080aa;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+
+    .divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #6090ff, transparent);
+      margin: 0 auto 30px;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #8090bb;
+      margin-bottom: 40px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+
+    .badge {
+      padding: 8px 18px;
+      border: 1px solid rgba(100, 150, 255, 0.3);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: #7090cc;
+      text-transform: uppercase;
+      background: rgba(60, 90, 180, 0.08);
+    }
+
+    .cta {
+      display: inline-block;
+      padding: 14px 40px;
+      background: linear-gradient(135deg, #3050cc, #6030aa);
+      border-radius: 4px;
+      color: #d0e0ff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      border: 1px solid rgba(120, 150, 255, 0.3);
+    }
+
+    .cta:hover {
+      background: linear-gradient(135deg, #4060dd, #7040bb);
+      box-shadow: 0 0 30px rgba(80, 100, 255, 0.4);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 60px;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: #3a4a6a;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Starfield -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Logo Ring -->
+  <div class="glow-ring">
+    <div class="logo-text">Δ<br>Delta</div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <h1>Deltarion Labs</h1>
+    <p class="tagline">Next-Generation AI Research</p>
+    <div class="divider"></div>
+    <p>
+      Independent research lab focused on fine-tuning, deploying, and
+      experimenting with large language models. We explore the frontier
+      of open-source AI — from small efficient models to cutting-edge
+      training techniques like QLoRA and RLHF.
+    </p>
+    <div class="badges">
+      <span class="badge">LLM Research</span>
+      <span class="badge">Fine-Tuning</span>
+      <span class="badge">Open Source</span>
+      <span class="badge">QLoRA</span>
+      <span class="badge">Inference</span>
+    </div>
+    <a href="https://github.com/deltarionlabs" class="cta">View on GitHub</a>
+  </div>
+
+  <footer>© 2026 Deltarion Labs — All rights reserved</footer>
+
+  <!-- Starfield Script -->
+  <script>
+    const container = document.getElementById('stars');
+    for (let i = 0; i < 150; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      star.style.opacity = Math.random();
+      container.appendChild(star);
+    }
+  </script>
+
+</body>
+</html>
